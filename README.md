@@ -1,89 +1,55 @@
-# KLIE LL-BOT
+# KLIE
 
-A modular, offline-first Android translation and language-learning assistant for **Modern Hills Karbi** (`mjw`), paired with an isolated **IndicTrans2 200M** companion sidecar for **9 Indian languages** and optional post-install **on-device neural TTS** (`Paradee-8M v1.3` and `Indic Tiny TTS`).
+**KLIE LL-BOT · R90.4 Beta · Offline-first Android application**
 
----
+KLIE is an experimental educational application for learning, preserving and using Modern Hills Karbi. It includes Karbi and Indic translation, English-first conversational voice and on-device camera-based assistance.
 
-## Translation engines
+## R90.4 Beta
 
-**KLIE V7** is the default mode in the existing chat (Engine chip). Select the original engine to keep its previous grammar, templates, optional Smart English parser, and tutoring behavior.
+The integrated beta is being prepared for [GitHub Releases](https://github.com/medhi79/KLIE-LL-BOT/releases). The signed APK must complete compilation, signature verification and on-device checks before publication. The repository's existing source and older releases remain available for their respective versions. This README describes the new beta candidate.
 
-- V7 tries only its source-backed default lookup first. If unavailable: `Not able to translate due to lack of data.`
-- The **Use Last-Option Pipeline** button appears only after that failure. A successful manual retry displays an experimental, native-speaker-unverified draft, the disclaimer and its actual evidence trace. A failed retry retains the same failure message, without a disclaimer.
-- English → Karbi and Karbi → English default lookup are available; experimental generation is English → Karbi only.
-- The V7 asset is a finite snapshot of the final Python engine, not a complete language model. Historical and workbook records must not be assumed to be teacher verified. Generated drafts require independent review.
-- All existing original-engine source data remains unchanged. Its generated results should also be treated cautiously; deterministic generation does not guarantee linguistic accuracy.
-- See [KLIE_V7_INTEGRATION.md](KLIE_V7_INTEGRATION.md) for test details, coverage and update instructions.
+- **Karbi Chat:** verified/source-backed lookup first; manual Last-Option for experimental sentence composition.
+- **Indic Chat:** offline translation for available IndicTrans2 language packs, with a companion language option.
+- **Voice Chat:** English-first conversation, text input, available speech recognition and synthesis, and translation on request.
+- **Vision:** camera and saved-photo interaction using raw Mirage observations. Qwen may describe the evidence. Image identification and OCR can be inaccurate.
+- **Chat layout:** profile/settings and speaker controls float at the top corners; messages scroll underneath them. Chat tabs remain at the bottom.
+- **Camera input:** the preview becomes compact when typing, the text composer remains visible, and tapping the voice control dismisses the keyboard. A typed or spoken question can use the active camera.
+- **Language updates:** official signed OTA feed, custom HTTPS dataset file and local signed JSON import. Available retained releases appear in rollback history.
+- **Settings:** Language correction database, Companion Language, offline model management, appearance, voice, privacy, feedback, About and acknowledgements.
 
-## Feedback / suggestions
+## Installation and requirements
 
-Tap **Suggestion** next to the engine controls, enter a suggestion, and select **Send feedback**. The default email app opens with the recipient `klie.app.feedback@zohomail.com`, subject `klie ll-bot`, and the suggestion prefilled. The user reviews and sends it in their email app. No chat history, API keys, or device information are attached; no credentials or feedback server are needed. If no email app can open, the draft is retained and an error is shown.
+Use the signed R90.4 beta ARM64 APK when published in Releases. Android 8.0 (API 26) or later is required; model availability and performance depend on device hardware, storage, Android version and installed speech providers. Download optional models from the app's model management page. The app is designed for offline workflows after required models are installed. System speech providers may have their own network requirements. Internet is also needed for downloads, OTA checks and external links. Gemini Live is not included.
 
-## Other features
+If updating an existing recent KLIE experimental build, back up important app data and install the APK as an update. Do not uninstall to resolve a signature conflict; contact the maintainer. The beta retains package `com.karbi.llbot.experimental.voice21e` and its existing signing certificate.
 
-1. **Strict IndicTrans2 Sidecar Isolation**
-   - The primary translation follows the selected Karbi direction.
-   - Users may optionally enable **one** companion Indic language at a time (`asm_Beng`, `brx_Deva`, `hin_Deva`, `ben_Beng`, `mni_Mtei`, `npi_Deva`, `san_Deva`, `mar_Deva`, `tam_Taml`) without ever altering or polluting the Karbi output.
+## Karbi translation and community corrections
 
-2. **Lightweight APK + Optional Post-Install Neural Models**
-   - The base APK stays compact by downloading large neural models **on demand** into private app storage (`filesDir`), with progress bars and confirmation warnings before removal:
-     - **IndicTrans2 En–Indic 200M INT8 ONNX (`218.7 MB`)**: Offline neural translation for all 9 companion Indic languages.
-     - **Paradee-8M v1.3 (`8.5 MB`)**: Ultra-fast offline neural TTS (distilled from Kokoro-82M) for Karbi/English/Hindi phonetics with native **Female (`hf_alpha`)** and **Male (`hm_omega`)** voices.
-     - **Indic Tiny TTS Assamese (`91 MB`)**: Native offline Assamese Matcha + Vocos neural TTS (`24 kHz`) with both **Female (`as_F`)** and **Male (`as_M`)** voices.
+The default engine checks existing source-backed records. When it cannot translate, tap **Use Last-Option Pipeline** to request a meaning-first experimental result. It identifies sentence roles and tense, applies available Karbi vocabulary and grammar, and may retain an isolated unfamiliar noun in English. It should not echo an entire unsupported English sentence as a Karbi translation. Unsupported constructions may still fail.
 
----
+The Last-Option results are experimental and can be wrong. **How this was translated** gives the available evidence and uncertainties. Use Language correction database and feedback to submit corrections; native-speaker and teacher review is important.
 
-## Key Features
+The maintainer publishes cumulative signed language-data releases through the official [Karbi OTA dataset](https://huggingface.co/datasets/medhi79/KLIE-Karbi-OTA). Users need no Hugging Face access token for the public feed. APK releases and language-data updates are separate. A language-data update does not require a new APK.
 
-- **Original offline Karbi RBMT Engine** (select Original in Engine settings): Multi-clause splitting (`and then`, `therefore`, `but`, `although`, `then`, `so`), English morphology analyzer (`EnglishAnalyzer.kt`), deterministic `Arbiter`, and expandable **"How It Built This"** module trace on every reply.
-- **9 Companion Indic Languages**: Assamese (`asm_Beng`), Bodo (`brx_Deva`), Hindi (`hin_Deva`), Bengali (`ben_Beng`), Manipuri (`mni_Mtei`), Nepali (`npi_Deva`), Sanskrit (`san_Deva`), Marathi (`mar_Deva`), and Tamil (`tam_Taml`).
-- **4-Tier Sidecar Resolution**: Instant offline Assamese dictionary (`2,212+` entries) → offline starter packs → persistent learned cache (`indic_learned_cache.json`) → on-device INT8 ONNX (`OnnxIndicEngine.kt`) → optional Colab/HTTP endpoint.
-- **Voice & Accessibility Controls**:
-  - **Separate Speech Speed**: Independent `0.75x`, `0.95x`, `1.15x` controls for Karbi and Assamese.
-  - **Separate Voice Gender**: Native **Female / Male** voices for both Karbi (`hf_alpha` / `hm_omega`) and Assamese (`as_F` / `as_M`).
-  - **Assamese Phonology Fallback**: Never falls back to Bengali (`bn-IN`) for Assamese speech; adapts Assamese phonology (`ৰ`, `ৱ`, `চ/ছ`, `জ/য`, `শ/ষ/স`) when native `as-IN` TTS is unavailable.
-- **Customizable UI**: 8 curated themes + Day/Night mode, speech-to-text mic input (`en-IN`), quick-test chips, and persistent local chat history.
+## Development and beta notice
 
----
+KLIE is in its beta and developmental stage. Although every effort is made to improve accuracy, translations, explanations, speech and image interpretations may contain mistakes. Use KLIE as a supplementary educational resource, and learn from native speakers, language teachers and reliable references. Corrections and suggestions are welcome. KLIE is intended to support language education and preservation, with respect for individuals, communities and cultures.
 
-## Repository Structure
+Language information is developed from reference resources, structured language knowledge, reviewed contributions and community updates. Community submissions and other materials remain subject to their applicable rights and permissions.
 
-```text
-KLIE-LL-BOT/
-├── .github/workflows/           # Automated Android APK CI/CD build
-├── app/
-│   ├── build.gradle.kts         # Jetpack Compose + ONNX Runtime Android 1.32.0
-│   └── src/main/
-│       ├── assets/              # Structured Tier-1 Karbi JSONs & offline Assamese dictionary
-│       └── java/com/karbi/llbot/
-│           ├── arbiter/         # Deterministic candidate scoring & fail-closed Arbiter
-│           ├── data/            # KarbiRepository (in-memory indexed asset loader)
-│           ├── memory/          # SessionMemory & GapLogger
-│           ├── model/           # MeaningFrame, LexiconEntry, SideLanguage, AppTheme
-│           ├── modules/         # ReplyModules, IndicSidecarClient, OnnxModelManager, OnnxIndicEngine
-│           ├── ui/              # ChatScreen, ChatViewModel (Material 3 Compose)
-│           ├── understanding/   # InputLanguageDetector, EnglishAnalyzer, KarbiAnalyzer, HybridLlmFrameParser
-│           └── voice/           # VoiceBridge, VoiceModelManager, IndicTinyTtsEngine (Paradee-8M + Indic Tiny TTS)
-├── ARCHITECTURE.md              # Detailed system & data-flow architecture
-├── MIT_LICENSE_INDICTRANS2.txt  # MIT License notice for AI4Bharat IndicTrans2 200M
-└── README.md
-```
+## Third-party licenses and acknowledgements
 
----
+KLIE acknowledges Karbi language teachers, native speakers, researchers, authors and community contributors, as well as AI4Bharat/IndicTrans2, Qwen, Cactus Compute/Mirage, Gradium/Phonon, llama.cpp, Paradee and Kokoro contributors, Indic Tiny TTS and Rasa contributors, Speech Core, ONNX Runtime, AndroidX, and other upstream developers.
 
-## Building the APK
+Component-specific terms and third-party notices apply. The app includes a separate **Third-party licenses and acknowledgements** page with available notices and source links. The existing repository's [IndicTrans2 MIT notice](MIT_LICENSE_INDICTRANS2.txt), [architecture documentation](ARCHITECTURE.md), and [V7 integration documentation](KLIE_V7_INTEGRATION.md) relate to earlier source versions. Some model conversion provenance and licensing details still require maintainer review before redistribution. Attribution and a beta disclaimer alone do not establish redistribution rights.
 
-1. **GitHub Actions (Recommended)**: Push to `main`; the included workflow builds and attaches the release/debug APK automatically.
-2. **Local / Android Studio**:
-   ```bash
-   gradle assembleDebug
-   ```
-   Requires **Gradle 8.7**, **JDK 17**, **Android SDK 35**, and `minSdk 26`.
+## Building and publishing
 
----
+The current integrated beta is built from the maintainer's private, complete source archive using the R90.4 Google Colab notebook and existing Android signing identity. The public repository's earlier source is not the complete R90.4 build input. The cloud build verifies package, version, signer, preserved native files, and OTA public-key identity; it keeps private signing material and build archives separate from public release assets.
 
-## Licenses & Attributions
+The GitHub release is a pre-release. Public release assets will include the verified signed APK, its SHA-256 checksum, release notes and the relevant third-party notices. Previous releases remain intact. Private keys, passwords, unpublished source archives and model repositories are not uploaded.
 
-- **IndicTrans2 En–Indic 200M (`ai4bharat/indictrans2-en-indic-dist-200M`)**: MIT License — Copyright © AI4Bharat (see `MIT_LICENSE_INDICTRANS2.txt`).
-- **Paradee-8M v1.3 (`sahilmahendrakar/Paradee-8M-v1.3`)**: Apache 2.0 License.
-- **Indic Tiny TTS Assamese (`sulabhkatiyar/indic-tiny-tts-assamese`)**: CC-BY-4.0 (acoustic weights) / MIT (runtime & Vocos vocoder).
+## Feedback
+
+Email: [klie.app.feedback@zohomail.com](mailto:klie.app.feedback@zohomail.com)  
+GitHub: [medhi79/KLIE-LL-BOT](https://github.com/medhi79/KLIE-LL-BOT)
