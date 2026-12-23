@@ -6,7 +6,7 @@ KLIE is an experimental educational application for learning, preserving and usi
 
 ## R90.7 Beta
 
-The Last-Option and vision response beta is being prepared for [GitHub Releases](https://github.com/medhi79/KLIE-LL-BOT/releases). The signed APK must complete compilation, signature verification and on-device checks before publication. The repository's existing source and older releases remain available for their respective versions. This README describes the new beta candidate.
+The signed Last-Option and vision response beta is available in [KLIE R90.8 Beta](https://github.com/medhi79/KLIE-LL-BOT/releases/tag/v1.0.90.8-beta). Download the APK and verify its SHA-256 checksum before installation. The release is marked as a pre-release. The repository's existing source and older releases remain available for their respective versions. This README describes the new beta candidate.
 
 - **Karbi Chat:** verified/source-backed lookup first; manual Last-Option preserves question words, arguments and available grammar. Unknown nouns may be retained explicitly. Compact sentence-specific explanations replace lengthy rule dumps.
 - **Indic Chat:** offline translation for available IndicTrans2 language packs, with a companion language option.
@@ -55,7 +55,7 @@ Component-specific terms and third-party notices apply. The app includes a separ
 
 The current integrated beta is built from the maintainer's private, complete source archive using the R90.7 Google Colab notebook and existing Android signing identity. The public repository's earlier source is not the complete R90.7 build input. The cloud build verifies package, version, signer, preserved native files, and OTA public-key identity; it keeps private signing material and build archives separate from public release assets.
 
-The GitHub release is a pre-release. Public release assets will include the verified signed APK, its SHA-256 checksum, release notes and the relevant third-party notices. Previous releases remain intact. Private keys, passwords, unpublished source archives and model repositories are not uploaded.
+The GitHub release is a pre-release. Public release assets include the verified signed APK, its SHA-256 checksum, release notes and the relevant third-party notices. Previous releases remain intact. Private keys, passwords, unpublished source archives and model repositories are not uploaded.
 
 ## Feedback
 
