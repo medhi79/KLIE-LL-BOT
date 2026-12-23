@@ -1,17 +1,17 @@
 # KLIE
 
-**KLIE LL-BOT · R90.4 Beta · Offline-first Android application**
+**KLIE LL-BOT · R90.5 Beta · Offline-first Android application**
 
 KLIE is an experimental educational application for learning, preserving and using Modern Hills Karbi. It includes Karbi and Indic translation, English-first conversational voice and on-device camera-based assistance.
 
-## R90.4 Beta
+## R90.5 Beta
 
-The integrated beta is being prepared for [GitHub Releases](https://github.com/medhi79/KLIE-LL-BOT/releases). The signed APK must complete compilation, signature verification and on-device checks before publication. The repository's existing source and older releases remain available for their respective versions. This README describes the new beta candidate.
+The vision beta is being prepared for [GitHub Releases](https://github.com/medhi79/KLIE-LL-BOT/releases). The signed APK must complete compilation, signature verification and on-device checks before publication. The repository's existing source and older releases remain available for their respective versions. This README describes the new beta candidate.
 
 - **Karbi Chat:** verified/source-backed lookup first; manual Last-Option for experimental sentence composition.
 - **Indic Chat:** offline translation for available IndicTrans2 language packs, with a companion language option.
 - **Voice Chat:** English-first conversation, text input, available speech recognition and synthesis, and translation on request.
-- **Vision:** camera and saved-photo interaction using raw Mirage observations. Qwen may describe the evidence. Image identification and OCR can be inaccurate.
+- **Vision:** unchanged raw Mirage model on original photograph pixels, with bounded focused crops, grouped tentative detections, full-photo viewer and tap-to-identify selected areas. Original images can be saved to Pictures/KLIE without recompression or detection boxes. Qwen may phrase existing observations only; visual identity is not confirmed.
 - **Chat layout:** profile/settings and speaker controls float at the top corners; messages scroll underneath them. Chat tabs remain at the bottom.
 - **Camera input:** the preview becomes compact when typing, the text composer remains visible, and tapping the voice control dismisses the keyboard. A typed or spoken question can use the active camera.
 - **Language updates:** official signed OTA feed, custom HTTPS dataset file and local signed JSON import. Available retained releases appear in rollback history.
@@ -19,9 +19,13 @@ The integrated beta is being prepared for [GitHub Releases](https://github.com/m
 
 ## Installation and requirements
 
-Use the signed R90.4 beta ARM64 APK when published in Releases. Android 8.0 (API 26) or later is required; model availability and performance depend on device hardware, storage, Android version and installed speech providers. Download optional models from the app's model management page. The app is designed for offline workflows after required models are installed. System speech providers may have their own network requirements. Internet is also needed for downloads, OTA checks and external links. Gemini Live is not included.
+Use the signed R90.5 beta ARM64 APK when published in Releases. Android 8.0 (API 26) or later is required (vision needs Android 9+, and gallery saving needs Android 10+); model availability and performance depend on device hardware, storage, Android version and installed speech providers. Download optional models from the app's model management page. The app is designed for offline workflows after required models are installed. System speech providers may have their own network requirements. Internet is also needed for downloads, OTA checks and external links. Gemini Live is not included.
 
 If updating an existing recent KLIE experimental build, back up important app data and install the APK as an update. Do not uninstall to resolve a signature conflict; contact the maintainer. The beta retains package `com.karbi.llbot.experimental.voice21e` and its existing signing certificate.
+
+## Vision workflow
+
+Capture or choose an original photo, tap it in chat for the full image, select an object, and choose **Identify selected area**. **Save original photo** copies the original encoded camera or gallery file byte-for-byte, with a checksum check. **Show detection boxes** is optional and never changes saved bytes. The original Mirage worker sees the complete image first, then up to two bounded closer views. Model scores and candidate-region counts are not verified identities; conflicting guesses remain unresolved. Better lighting and a deliberate close-up can help, but accuracy is not guaranteed. No true camera sensor RAW/DNG capture is added.
 
 ## Karbi translation and community corrections
 
@@ -45,7 +49,7 @@ Component-specific terms and third-party notices apply. The app includes a separ
 
 ## Building and publishing
 
-The current integrated beta is built from the maintainer's private, complete source archive using the R90.4 Google Colab notebook and existing Android signing identity. The public repository's earlier source is not the complete R90.4 build input. The cloud build verifies package, version, signer, preserved native files, and OTA public-key identity; it keeps private signing material and build archives separate from public release assets.
+The current integrated beta is built from the maintainer's private, complete source archive using the R90.5 Google Colab notebook and existing Android signing identity. The public repository's earlier source is not the complete R90.5 build input. The cloud build verifies package, version, signer, preserved native files, and OTA public-key identity; it keeps private signing material and build archives separate from public release assets.
 
 The GitHub release is a pre-release. Public release assets will include the verified signed APK, its SHA-256 checksum, release notes and the relevant third-party notices. Previous releases remain intact. Private keys, passwords, unpublished source archives and model repositories are not uploaded.
 
