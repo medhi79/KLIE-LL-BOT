@@ -1,0 +1,18 @@
+KLIE (KLIE LL-Bot) — Licensing Scope Notice
+
+The Karbi language belongs to the Karbi community, not to any individual or project.
+KLIE (KLIE LL-Bot) original source code, app assets, and Karbi learning data are NOT
+licensed under the MIT License. They are shared for personal learning, research, and
+non-commercial educational use only; commercial use or redistribution for profit is
+not permitted.
+
+Third-Party Components
+----------------------
+Third-party open-source software, models, and speech components remain under their
+own respective licenses:
+
+- AI4Bharat IndicTrans2: MIT License (see MIT_LICENSE_INDICTRANS2.txt)
+- All other third-party libraries, models, and speech components: see
+  THIRD_PARTY_NOTICES.md
+
+Repository: https://github.com/medhi79/KLIE-LL-BOT
