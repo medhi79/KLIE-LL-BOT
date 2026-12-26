@@ -1,6 +1,6 @@
-# KLIE (KLIE LL-Bot)
+# KLIE
 
-**Offline-first Android application for Modern Hills Karbi learning, translation, voice, and vision.**
+**Offline Android application for Modern Hills Karbi learning, translation, voice, and vision.**
 
 KLIE (KLIE LL-Bot) is an experimental, non-commercial educational application for learning, preserving, and using Modern Hills Karbi (`mjw`), alongside isolated offline Indic translation, English-first conversational voice, and on-device camera-based assistance.
 
